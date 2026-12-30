@@ -1398,7 +1398,7 @@
 
         let consultText = '';
         // 구글 시트 배포 주소(…/exec)를 따옴표 안에 넣으면 자동 접수됩니다. 비어 있으면 메일 방식입니다.
-        const SHEET_URL = '';
+        const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzc_A32lvwLAndv1_GeUoNBOKy50hEtmYS4n2Df1GS1TWL-Q33vww6i4v1othtNB9SneA/exec';
         if (SHEET_URL) {
           document.getElementById('mail-note').classList.add('hidden');
           document.querySelectorAll('[data-sheet-only]').forEach((el) => el.classList.remove('hidden'));
