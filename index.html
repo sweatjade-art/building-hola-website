@@ -669,6 +669,7 @@
               <button type="submit" class="w-full py-3.5 rounded-lg bg-amberWarm text-navyDeep font-semibold text-sm sm:text-[15px] hover:bg-amberSoft transition-colors">
                 상담 신청하기
               </button>
+              <p class="text-xs text-white/65 text-center leading-relaxed">다음 화면에서 메일을 보내셔야 신청이 완료됩니다.</p>
             </form>
           </div>
         </div>
@@ -822,14 +823,20 @@
   </div>
 
   <!-- Submission Modal -->
-  <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-navySoft border border-amberWarm/50 rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <h3 class="text-base font-semibold text-white mb-2">상담 신청이 접수되었습니다</h3>
-      <p class="text-xs text-white/65 mb-4 leading-relaxed">
-        실제 배포 시 이 내용이 설정하신 이메일(<span data-bind="email">buildinghola@naver.com</span>)이나 알림톡으로 전달됩니다.
-      </p>
-      <div id="submit-summary" class="p-4 rounded-xl bg-navyDeep border border-white/10 text-xs text-white/85 space-y-1.5 mb-5"></div>
-      <button type="button" id="close-submit-modal" class="w-full py-2.5 rounded-lg bg-amberWarm text-navyDeep text-sm font-semibold hover:bg-amberSoft">확인</button>
+  <div id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-title" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-navySoft border border-amberWarm/50 rounded-2xl max-w-md w-full max-h-full overflow-y-auto p-6 shadow-2xl">
+      <h3 id="submit-title" tabindex="-1" class="text-base font-semibold text-white mb-2 focus:outline-none">메일을 보내셔야 신청이 완료됩니다</h3>
+      <p id="submit-guide" class="text-xs text-white/75 mb-4 leading-relaxed"></p>
+      <div id="submit-summary" class="p-4 rounded-xl bg-navyDeep border border-white/10 text-xs text-white/85 space-y-1.5 mb-4 max-h-48 overflow-y-auto break-words"></div>
+      <div class="flex flex-col gap-2">
+        <a id="submit-mail" href="mailto:buildinghola@naver.com" class="block w-full py-2.5 rounded-lg bg-amberWarm text-navyDeep text-sm font-semibold text-center hover:bg-amberSoft">메일 열기</a>
+        <button type="button" id="submit-copy" class="w-full py-2.5 rounded-lg border border-white/20 text-sm text-white hover:border-amberSoft">신청 내용 복사</button>
+        <p class="py-1 text-xs text-white/75 text-center">받는 메일: <span data-bind="email" class="select-all">buildinghola@naver.com</span>
+          <button type="button" id="submit-copy-email" class="ml-1 p-1 text-amberSoft underline hover:text-white">주소 복사</button></p>
+        <p id="submit-status" role="status" class="text-xs text-amberSoft text-center empty:hidden"></p>
+        <a href="tel:010-5862-5677" class="block w-full py-2.5 rounded-lg border border-white/20 text-sm text-white text-center hover:border-amberSoft">전화하기 <span data-bind="phone">010-5862-5677</span></a>
+        <button type="button" id="close-submit-modal" class="w-full py-2 text-xs text-white/65 hover:text-white">닫기</button>
+      </div>
     </div>
   </div>
 
@@ -1138,6 +1145,7 @@
           document.getElementById('privacy-detail').classList.toggle('hidden');
         });
 
+        let consultText = '';
         document.getElementById('consult-form').addEventListener('submit', (e) => {
           e.preventDefault();
           const name = document.getElementById('form-name').value.trim();
@@ -1158,18 +1166,87 @@
             return;
           }
           err.classList.add('hidden');
-          document.getElementById('submit-summary').innerHTML = `
-            <div><span class="text-white/50">관심 분야:</span> ${state.selectedInterest}</div>
-            <div><span class="text-white/50">신청자:</span> ${name} (${phone})</div>
-            ${budget ? `<div><span class="text-white/50">예산 규모:</span> ${budget}</div>` : ''}
-            ${area ? `<div><span class="text-white/50">희망 권역:</span> ${area}</div>` : ''}
-            ${memo ? `<div><span class="text-white/50">상담 내용:</span> ${memo}</div>` : ''}
-          `;
+          const rows = [
+            ['관심 분야', state.selectedInterest],
+            ['신청자', name],
+            ['연락처', phone],
+            ['예산 규모', budget],
+            ['희망 권역', area],
+            ['상담 내용', memo]
+          ].filter(([, value]) => value);
+
+          const summary = document.getElementById('submit-summary');
+          summary.replaceChildren(...rows.map(([label, value]) => {
+            const row = document.createElement('div');
+            const labelEl = document.createElement('span');
+            const valueEl = document.createElement('span');
+            labelEl.className = 'text-white/60';
+            labelEl.textContent = `${label}: `;
+            valueEl.className = 'whitespace-pre-wrap';
+            valueEl.textContent = value;
+            row.append(labelEl, valueEl);
+            return row;
+          }));
+
+          consultText = ['[빌딩올라 상담 신청]', ...rows.map(([label, value]) => `${label}: ${value}`)].join('\n');
+          const mailHref = (body) => `mailto:${state.links.email}?subject=${encodeURIComponent('[빌딩올라] 상담 신청')}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`;
+          const fullHref = mailHref(consultText);
+          // 긴 mailto 주소는 일부 브라우저·메일 앱에서 열리지 않거나 잘리므로 복사해 붙여 넣도록 안내
+          const tooLong = fullHref.length > 2000;
+          const mailLink = document.getElementById('submit-mail');
+          mailLink.href = tooLong ? mailHref('[복사한 신청 내용을 여기에 붙여 넣어 주세요]') : fullHref;
+          document.getElementById('submit-guide').textContent = tooLong
+            ? '아직 전송되지 않았습니다. 내용이 길어 메일에 자동으로 담을 수 없습니다. ‘신청 내용 복사’를 먼저 누른 뒤 메일을 열어 붙여 넣고 보내 주세요. 메일이 열리지 않으면 아래 주소로 직접 보내시거나 전화해 주세요.'
+            : '아직 전송되지 않았습니다. 메일 앱이 열리면 ‘보내기’를 눌러 주세요. 메일이 열리지 않으면 내용을 복사해 아래 주소로 보내시거나 전화해 주세요.';
+          // 긴 내용은 복사가 먼저이므로 복사 버튼을 위에 강조
+          const copyBtn = document.getElementById('submit-copy');
+          copyBtn.classList.toggle('-order-1', tooLong);
+          copyBtn.classList.toggle('border-amberSoft', tooLong);
+          document.getElementById('submit-status').textContent = '';
           document.getElementById('submit-modal').classList.remove('hidden');
-          e.target.reset();
+          document.getElementById('submit-title').focus();
+          if (!tooLong) mailLink.click();
         });
-        document.getElementById('close-submit-modal').addEventListener('click', () => {
-          document.getElementById('submit-modal').classList.add('hidden');
+        const copyText = async (text, doneMsg) => {
+          let copied = false;
+          try {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          } catch (_) {
+            // 클립보드 API가 막힌 브라우저용 대체 방법
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.readOnly = true;
+            area.className = 'fixed top-0 left-0 opacity-0';
+            document.getElementById('submit-modal').appendChild(area);
+            area.select();
+            try { copied = document.execCommand('copy'); } catch (_) {}
+            area.remove();
+          }
+          document.getElementById('submit-status').textContent = copied ? doneMsg : '복사하지 못했습니다. 화면의 글을 직접 선택해 복사해 주세요.';
+        };
+        document.getElementById('submit-copy').addEventListener('click', () => copyText(consultText, '신청 내용을 복사했습니다.'));
+        document.getElementById('submit-copy-email').addEventListener('click', () => copyText(state.links.email, '메일 주소를 복사했습니다.'));
+
+        const submitModal = document.getElementById('submit-modal');
+        const closeSubmitModal = () => {
+          submitModal.classList.add('hidden');
+          document.querySelector('#consult-form button[type="submit"]').focus();
+        };
+        document.getElementById('close-submit-modal').addEventListener('click', closeSubmitModal);
+        submitModal.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeSubmitModal();
+          if (e.key !== 'Tab') return;
+          const items = [...submitModal.querySelectorAll('a[href], button')];
+          const first = items[0];
+          const last = items[items.length - 1];
+          if (e.shiftKey && (document.activeElement === first || document.activeElement.id === 'submit-title')) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
         });
 
         document.getElementById('open-customizer-top').addEventListener('click', openCustomizer);
