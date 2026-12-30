@@ -121,10 +121,6 @@
         <button type="button" data-channel-open="blog" title="블로그 바로가기" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/15 text-white/80 hover:border-amberSoft hover:text-amberSoft transition-colors">
           <i data-lucide="book-open" class="w-4 h-4"></i>
         </button>
-        <button type="button" id="open-customizer-top" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-white/15 text-xs text-white/80 hover:border-amberSoft hover:text-amberSoft transition-colors whitespace-nowrap">
-          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-          <span>링크·정보 수정</span>
-        </button>
         <button type="button" data-scroll="contact" class="px-4 py-2 rounded-lg bg-amberWarm text-navyDeep text-xs sm:text-[13px] font-semibold hover:bg-amberSoft transition-colors whitespace-nowrap">
           상담 신청
         </button>
@@ -142,7 +138,6 @@
       <button type="button" data-scroll="insights" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm text-white/80 hover:bg-white/5">권역 · 수지분석</button>
       <button type="button" data-scroll="cases" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm text-white/80 hover:bg-white/5">사례</button>
       <button type="button" data-scroll="contact" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm text-white/80 hover:bg-white/5">상담문의</button>
-      <button type="button" id="open-customizer-mobile" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm text-amberSoft hover:bg-white/5">유튜브·블로그·정보 수정</button>
     </div>
   </header>
 
@@ -517,12 +512,12 @@
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p class="text-xs text-amberWarm font-semibold tracking-[0.12em] mb-2">포트폴리오 구성안</p>
+            <p class="text-xs text-amberWarm font-semibold tracking-[0.12em] mb-2">검토 예시</p>
             <h2 class="font-editorial text-2xl sm:text-[32px] font-semibold text-ink leading-[1.4]">
               매입 · 부지개발 사례 예시
             </h2>
             <p class="text-xs sm:text-sm text-inkMuted mt-2">
-              레이아웃 확인용 초안입니다. 실제 진행 사례와 현장 사진으로 교체해 사용하실 수 있습니다.
+              실제 거래 실적이 아니라, 매입과 개발을 검토할 때 무엇을 살펴보는지 보여드리는 예시입니다.
             </p>
           </div>
           <div class="flex items-center gap-2.5 shrink-0">
@@ -540,7 +535,7 @@
           <div class="lg:col-span-6 relative min-h-[240px] sm:min-h-[340px]">
             <img id="case-image" src="assets/case_retail.jpg" width="960" height="720" alt="강남 빌딩 개발 사례 예시" class="w-full h-full object-cover" />
             <span class="absolute top-4 left-4 px-3 py-1 rounded-md bg-navyDeep/85 text-amberSoft text-xs font-medium">
-              예시 사례 · 실제 사진 교체 영역
+              검토 예시 · 실제 거래 실적 아님
             </span>
           </div>
 
@@ -620,11 +615,6 @@
                 </a>
               </div>
             </div>
-
-            <button type="button" id="open-customizer-contact" class="self-start inline-flex items-center gap-1.5 text-xs text-amberSoft hover:text-white transition-colors">
-              <i data-lucide="pencil-line" class="w-3.5 h-3.5"></i>
-              <span>유튜브·블로그 주소와 사무소 정보 바로 수정하기</span>
-            </button>
           </div>
 
           <!-- Right Form -->
@@ -771,8 +761,7 @@
     <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row justify-between gap-8">
       <div class="space-y-1.5 leading-relaxed">
         <div class="text-sm font-semibold text-white mb-2"><span data-bind="brandName">빌딩올라</span> <span class="text-amberSoft/80 font-normal ml-1">BUILDING HOLA</span></div>
-        <p>소속 중개법인/사무소: <span data-bind="officeName">[소속 중개법인명 입력]</span> · 담당: 주민석 공인중개사</p>
-        <p>등록번호: <span data-bind="regNo">[등록번호 입력]</span> · 소재지: <span data-bind="address">서울특별시 강남구 (상세 주소 입력)</span></p>
+        <p>담당: 주민석 공인중개사</p>
         <p>
           이메일: <a href="mailto:buildinghola@naver.com" data-link="email" class="text-amberSoft hover:underline" data-bind="email">buildinghola@naver.com</a>
           · 연락처: <a href="tel:010-5862-5677" class="text-amberSoft hover:underline whitespace-nowrap" data-bind="phone">010-5862-5677</a>
@@ -788,55 +777,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- ==================== LINKS & INFO CUSTOMIZER MODAL ==================== -->
-  <div id="customizer-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-navySoft border border-white/15 rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h3 class="text-base font-semibold text-white">채널 링크 · 사무소 정보 수정</h3>
-          <p class="text-xs text-white/55 mt-0.5">유튜브·블로그 주소와 이메일을 넣으면 버튼에 바로 연결됩니다.</p>
-        </div>
-        <button type="button" id="close-customizer" aria-label="닫기" class="p-1.5 rounded-lg text-white/60 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="space-y-3">
-        <div>
-          <label for="edit-youtube" class="block text-xs text-white/75 mb-1">유튜브 채널 URL</label>
-          <input id="edit-youtube" type="url" value="https://www.youtube.com/@building_hola" placeholder="https://www.youtube.com/@..." class="w-full px-3.5 py-2 rounded-lg bg-navyDeep border border-white/15 text-sm text-white placeholder-white/30 focus:outline-none focus:border-amberSoft" />
-        </div>
-        <div>
-          <label for="edit-blog" class="block text-xs text-white/75 mb-1">블로그 URL</label>
-          <input id="edit-blog" type="url" value="https://blog.naver.com/building_hola" placeholder="https://blog.naver.com/..." class="w-full px-3.5 py-2 rounded-lg bg-navyDeep border border-white/15 text-sm text-white placeholder-white/30 focus:outline-none focus:border-amberSoft" />
-        </div>
-        <div>
-          <label for="edit-email" class="block text-xs text-white/75 mb-1">이메일 주소</label>
-          <input id="edit-email" type="email" value="buildinghola@naver.com" class="w-full px-3.5 py-2 rounded-lg bg-navyDeep border border-white/15 text-sm text-white focus:outline-none focus:border-amberSoft" />
-        </div>
-        <div>
-          <label for="edit-office" class="block text-xs text-white/75 mb-1">소속 중개법인 / 사무소명</label>
-          <input id="edit-office" type="text" value="KS부동산중개법인" class="w-full px-3.5 py-2 rounded-lg bg-navyDeep border border-white/15 text-sm text-white focus:outline-none focus:border-amberSoft" />
-        </div>
-        <div>
-          <label for="edit-phone" class="block text-xs text-white/75 mb-1">대표 연락처</label>
-          <input id="edit-phone" type="text" value="010-5862-5677" class="w-full px-3.5 py-2 rounded-lg bg-navyDeep border border-white/15 text-sm text-white focus:outline-none focus:border-amberSoft" />
-        </div>
-        <div>
-          <label for="edit-reg" class="block text-xs text-white/75 mb-1">중개사무소 등록번호</label>
-          <input id="edit-reg" type="text" value="[등록번호 입력]" class="w-full px-3.5 py-2 rounded-lg bg-navyDeep border border-white/15 text-sm text-white focus:outline-none focus:border-amberSoft" />
-        </div>
-        <div>
-          <label for="edit-address" class="block text-xs text-white/75 mb-1">강남 오피스 소재지</label>
-          <input id="edit-address" type="text" value="서울특별시 강남구 (상세 주소 입력)" class="w-full px-3.5 py-2 rounded-lg bg-navyDeep border border-white/15 text-sm text-white focus:outline-none focus:border-amberSoft" />
-        </div>
-      </div>
-      <div class="mt-5 flex justify-end gap-2">
-        <button type="button" id="cancel-customizer" class="px-4 py-2 rounded-lg border border-white/15 text-xs text-white/80 hover:bg-white/5">취소</button>
-        <button type="button" id="apply-customizer" class="px-5 py-2 rounded-lg bg-amberWarm text-navyDeep text-xs font-semibold hover:bg-amberSoft">적용하기</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Submission Modal -->
   <div id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-title" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1047,20 +987,10 @@
         });
       }
 
-      function openCustomizer() {
-        document.getElementById('customizer-modal').classList.remove('hidden');
-      }
-      function closeCustomizer() {
-        document.getElementById('customizer-modal').classList.add('hidden');
-      }
-
       function handleChannelOpen(type) {
         const url = state.links[type];
         if (url && /^https?:\/\//i.test(url)) {
           window.open(url, '_blank', 'noopener,noreferrer');
-        } else {
-          openCustomizer();
-          showToast(type === 'youtube' ? '유튜브 채널 주소를 입력하면 바로 연결됩니다.' : '블로그 주소를 입력하면 바로 연결됩니다.');
         }
       }
 
@@ -1263,42 +1193,6 @@
             e.preventDefault();
             first.focus();
           }
-        });
-
-        document.getElementById('open-customizer-top').addEventListener('click', openCustomizer);
-        document.getElementById('open-customizer-mobile').addEventListener('click', () => {
-          document.getElementById('mobile-menu').classList.add('hidden');
-          openCustomizer();
-        });
-        document.getElementById('open-customizer-contact').addEventListener('click', openCustomizer);
-        document.getElementById('close-customizer').addEventListener('click', closeCustomizer);
-        document.getElementById('cancel-customizer').addEventListener('click', closeCustomizer);
-
-        document.getElementById('apply-customizer').addEventListener('click', () => {
-          const yt = document.getElementById('edit-youtube').value.trim();
-          const blog = document.getElementById('edit-blog').value.trim();
-          const email = document.getElementById('edit-email').value.trim() || 'buildinghola@naver.com';
-          state.links.youtube = yt;
-          state.links.blog = blog;
-          state.links.email = email;
-
-          const map = {
-            youtubeLabel: yt ? yt.replace(/^https?:\/\/(www\.)?/, '') : 'youtube.com/@building_hola',
-            blogLabel: blog ? blog.replace(/^https?:\/\/(www\.)?/, '') : 'blog.naver.com/building_hola',
-            email: email,
-            officeName: document.getElementById('edit-office').value.trim() || '[소속 중개법인 입력]',
-            phone: document.getElementById('edit-phone').value.trim() || '010-5862-5677',
-            regNo: document.getElementById('edit-reg').value.trim() || '[등록번호 입력]',
-            address: document.getElementById('edit-address').value.trim() || '서울특별시 강남구'
-          };
-          Object.entries(map).forEach(([k, v]) => {
-            document.querySelectorAll(`[data-bind="${k}"]`).forEach((el) => { el.textContent = v; });
-          });
-          document.querySelectorAll('[data-link="email"]').forEach((a) => {
-            a.setAttribute('href', `mailto:${email}`);
-          });
-          closeCustomizer();
-          showToast('채널 링크와 정보가 즉시 반영되었습니다.');
         });
       }
 
