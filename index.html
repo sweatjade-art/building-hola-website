@@ -92,7 +92,7 @@
     @media (max-width: 767px) {
       #m-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #171C36; border-top: 1px solid #343D66; }
       #m-bar a, #m-bar button { flex: 1; text-align: center; padding: 13px 0; border-radius: 10px; font-weight: 700; font-size: 15px; }
-      input, textarea { font-size: 16px !important; } /* 아이폰에서 입력칸을 누를 때 화면이 확대되지 않게 */
+      input, select, textarea { font-size: 16px !important; } /* 아이폰에서 입력칸을 누를 때 화면이 확대되지 않게 */
       body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     }
   </style>
@@ -651,13 +651,32 @@
           <!-- Right Form -->
           <div class="lg:col-span-7 bg-navySoft border border-white/10 rounded-2xl p-6 sm:p-8">
             <form id="consult-form" class="space-y-5" novalidate>
-              <div>
-                <label class="block text-sm font-medium text-white mb-2.5">관심 분야</label>
+              <div role="group" aria-labelledby="purpose-label">
+                <div id="purpose-label" class="text-sm font-medium text-white mb-2.5">상담 목적 <span class="text-xs font-normal text-white/65">하나만 선택</span></div>
                 <div class="flex flex-wrap gap-2">
-                  <button type="button" data-chip="interest" data-value="강남 상업용 빌딩 매입" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors chip-active">강남 상업용 빌딩 매입</button>
-                  <button type="button" data-chip="interest" data-value="개발 부지 매입·신축" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">개발 부지 매입·신축</button>
-                  <button type="button" data-chip="interest" data-value="보유 빌딩 리모델링·밸류업" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">리모델링·밸류업</button>
-                  <button type="button" data-chip="interest" data-value="빌딩·부지 매도 의뢰" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">매도 의뢰</button>
+                  <button type="button" data-chip="purpose" data-value="매입" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">매입</button>
+                  <button type="button" data-chip="purpose" data-value="매도" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">매도</button>
+                  <button type="button" data-chip="purpose" data-value="신축·개발" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">신축·개발</button>
+                  <button type="button" data-chip="purpose" data-value="리모델링·밸류업" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">리모델링·밸류업</button>
+                </div>
+              </div>
+
+              <div role="group" aria-labelledby="interest-label">
+                <div id="interest-label" class="text-sm font-medium text-white mb-2.5"><span id="interest-title">관심 분야</span> <span class="text-xs font-normal text-white/65">여러 개 선택할 수 있어요</span></div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-chip="interest" data-value="빌딩" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">빌딩</button>
+                  <button type="button" data-chip="interest" data-value="꼬마빌딩" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">꼬마빌딩</button>
+                  <button type="button" data-chip="interest" data-value="사옥용 빌딩" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">사옥용 빌딩</button>
+                  <button type="button" data-chip="interest" data-value="상가·점포" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">상가·점포</button>
+                  <button type="button" data-chip="interest" data-value="개발부지" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">개발부지</button>
+                  <button type="button" data-chip="interest" data-value="토지" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">토지</button>
+                  <button type="button" data-chip="interest" data-value="공장" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">공장</button>
+                  <button type="button" data-chip="interest" data-value="창고·물류" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">창고·물류</button>
+                  <button type="button" data-chip="interest" data-value="지식산업센터" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">지식산업센터</button>
+                  <button type="button" data-chip="interest" data-value="주택" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">주택</button>
+                  <button type="button" data-chip="interest" data-value="다가구·원룸건물" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">다가구·원룸건물</button>
+                  <button type="button" data-chip="interest" data-value="숙박시설" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">숙박시설</button>
+                  <button type="button" data-chip="interest" data-value="기타" aria-pressed="false" class="px-3.5 py-2 rounded-lg border border-white/15 bg-navyDeep text-xs sm:text-sm text-white/85 hover:border-amberSoft transition-colors">기타</button>
                 </div>
               </div>
 
@@ -672,20 +691,32 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="form-budget" class="block text-xs text-white/75 mb-1.5">예상 예산 규모</label>
-                  <input id="form-budget" type="text" placeholder="예: 총 50억~80억 / 실투자 20억대" class="w-full px-3.5 py-2.5 rounded-lg bg-navyDeep border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-amberSoft" />
+              <div role="group" aria-labelledby="budget-label">
+                <div id="budget-label" class="text-xs text-white/75 mb-1.5"><span id="budget-title">희망 금액대</span> <span class="text-white/65">총액 기준</span></div>
+                <div class="flex items-center gap-2">
+                  <select id="form-budget-min" aria-label="최소 금액" class="w-full px-3 py-2.5 rounded-lg bg-navyDeep border border-white/15 text-sm text-white focus:outline-none focus:border-amberSoft disabled:opacity-40"></select>
+                  <span class="text-white/65 text-sm">~</span>
+                  <select id="form-budget-max" aria-label="최대 금액" class="w-full px-3 py-2.5 rounded-lg bg-navyDeep border border-white/15 text-sm text-white focus:outline-none focus:border-amberSoft disabled:opacity-40"></select>
                 </div>
-                <div>
-                  <label for="form-area" class="block text-xs text-white/75 mb-1.5">희망 권역</label>
-                  <input id="form-area" type="text" placeholder="예: 역삼동, 신사동, 강남 전역" class="w-full px-3.5 py-2.5 rounded-lg bg-navyDeep border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-amberSoft" />
+              </div>
+
+              <div role="group" aria-labelledby="region-label">
+                <div id="region-label" class="text-xs text-white/75 mb-1.5"><span id="region-title">희망 권역</span> <span class="text-white/65">최대 5곳</span></div>
+                <div id="region-selects" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <select id="form-sido" aria-label="시·도" class="w-full px-3 py-2.5 rounded-lg bg-navyDeep border border-white/15 text-sm text-white focus:outline-none focus:border-amberSoft disabled:opacity-40"></select>
+                  <select id="form-sigungu" aria-label="시·군·구" class="w-full px-3 py-2.5 rounded-lg bg-navyDeep border border-white/15 text-sm text-white focus:outline-none focus:border-amberSoft disabled:opacity-40"></select>
+                  <select id="form-dong" aria-label="읍·면·동" class="w-full px-3 py-2.5 rounded-lg bg-navyDeep border border-white/15 text-sm text-white focus:outline-none focus:border-amberSoft disabled:opacity-40"></select>
                 </div>
+                <button type="button" id="region-add" class="mt-2 w-full py-2.5 rounded-lg border border-white/20 text-sm text-white hover:border-amberSoft disabled:opacity-40">+ 추가하고 더 고르기</button>
+                <input id="form-region-text" type="text" aria-label="희망 권역 직접 입력" placeholder="예: 서울 강남구 역삼동" class="hidden w-full px-3.5 py-2.5 rounded-lg bg-navyDeep border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-amberSoft" />
+                <div id="region-list" class="flex flex-wrap gap-2 mt-2 empty:hidden"></div>
+                <p id="region-status" role="status" class="mt-1.5 text-xs text-amberSoft empty:hidden"></p>
+                <p class="mt-1.5 text-[11px] text-white/50">행정구역 자료: 행정안전부 (2026년 11월 기준)</p>
               </div>
 
               <div>
                 <label for="form-memo" class="block text-xs text-white/75 mb-1.5">상담 내용 (선택)</label>
-                <textarea id="form-memo" rows="3" placeholder="사옥 여부, 검토 중인 필지나 궁금한 점을 편하게 남겨주세요." class="w-full px-3.5 py-2.5 rounded-lg bg-navyDeep border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-amberSoft resize-none"></textarea>
+                <textarea id="form-memo" rows="3" placeholder="실투자금, 사옥 여부, 검토 중인 필지나 궁금한 점을 편하게 남겨주세요." class="w-full px-3.5 py-2.5 rounded-lg bg-navyDeep border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-amberSoft resize-none"></textarea>
               </div>
 
               <div class="rounded-lg bg-navyDeep/70 border border-white/10 p-3.5">
@@ -697,7 +728,7 @@
                   <button type="button" id="toggle-privacy-detail" class="text-xs text-white/50 hover:text-amberSoft underline shrink-0">내용 보기</button>
                 </div>
                 <div id="privacy-detail" class="hidden mt-2.5 pt-2.5 border-t border-white/10 text-[11px] text-white/55 leading-relaxed">
-                  수집 항목: 성함(법인명), 연락처, 관심 분야, 예산, 희망 권역, 상담 내용<span data-sheet-only class="hidden">, 유입 경로</span> / 목적: 상담 회신 및 상담 통계 분석 / 보유 기간: 접수일로부터 1년 / 보관: <span id="privacy-storage">이메일(네이버 메일)</span>. 동의를 거부할 수 있으며, 거부하면 온라인 상담 신청은 이용할 수 없습니다(전화 문의 가능).
+                  수집 항목: 성함(법인명), 연락처, 상담 목적, 관심 분야, 희망 금액대, 희망 권역, 상담 내용<span data-sheet-only class="hidden">, 유입 경로</span> / 목적: 상담 회신 및 상담 통계 분석 / 보유 기간: 접수일로부터 1년 / 보관: <span id="privacy-storage">이메일(네이버 메일)</span>. 동의를 거부할 수 있으며, 거부하면 온라인 상담 신청은 이용할 수 없습니다(전화 문의 가능).
                 </div>
               </div>
 
@@ -849,7 +880,10 @@
         view: 'home',
         activeArea: 'yeoksam',
         activeCase: 0,
-        selectedInterest: '강남 상업용 빌딩 매입',
+        selectedInterest: '',
+        purpose: '',
+        interests: [],
+        regions: [],
         links: {
           youtube: 'https://www.youtube.com/@building_hola',
           blog: 'https://blog.naver.com/building_hola',
@@ -1025,11 +1059,160 @@
         document.getElementById('res-annual-net').textContent = formatManwon(annualNetMan);
       }
 
-      function selectInterestChip(value) {
-        state.selectedInterest = value;
-        document.querySelectorAll('[data-chip="interest"]').forEach((chip) => {
-          chip.classList.toggle('chip-active', chip.getAttribute('data-value') === value);
+      // 서비스 카드의 상담 버튼 → 상담 목적·관심 분야
+      const interestPresets = {
+        '강남 상업용 빌딩 매입': ['매입', '빌딩'],
+        '개발 부지 매입·신축': ['신축·개발', '개발부지'],
+        '보유 빌딩 리모델링·밸류업': ['리모델링·밸류업', '빌딩']
+      };
+
+      // 매도 의뢰면 항목 이름을 파는 분 기준으로 바꿈
+      function fieldLabels() {
+        return state.purpose === '매도'
+          ? { interest: '매물 종류', budget: '희망 매도가', region: '매물 위치' }
+          : { interest: '관심 분야', budget: '희망 금액대', region: '희망 권역' };
+      }
+
+      function renderChips() {
+        Object.entries(fieldLabels()).forEach(([key, label]) => {
+          document.getElementById(`${key}-title`).textContent = label;
         });
+        document.querySelectorAll('[data-chip]').forEach((chip) => {
+          const value = chip.getAttribute('data-value');
+          const on = chip.getAttribute('data-chip') === 'purpose' ? state.purpose === value : state.interests.includes(value);
+          chip.classList.toggle('chip-active', on);
+          chip.setAttribute('aria-pressed', String(on));
+        });
+      }
+
+      function selectInterestChip(value) {
+        const [purpose, interest] = interestPresets[value] || ['', value];
+        state.purpose = purpose;
+        if (!state.interests.includes(interest)) state.interests.push(interest);
+        renderChips();
+      }
+
+      function addRegion(name) {
+        const status = document.getElementById('region-status');
+        const parentOf = (n) => (n.endsWith(' 전체') ? n.slice(0, -2) : null);
+        const covers = (a, b) => a === b || (parentOf(a) !== null && b.startsWith(parentOf(a)));
+        const wider = state.regions.find((x) => covers(x, name));
+        if (wider) {
+          status.textContent = `이미 고른 ‘${wider}’에 들어 있습니다.`;
+          return true;
+        }
+        const kept = state.regions.filter((x) => !covers(name, x));
+        if (kept.length >= 5) {
+          status.textContent = '5곳까지 고를 수 있습니다. 다른 곳을 지우고 추가해 주세요.';
+          return false;
+        }
+        state.regions = [...kept, name];
+        renderRegions();
+        status.textContent = `${name} 추가됨 (${state.regions.length}/5)`;
+        return true;
+      }
+
+      function renderRegions() {
+        document.getElementById('region-list').replaceChildren(...state.regions.map((name) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'px-3 py-2 rounded-lg bg-amberWarm/20 border border-amberSoft/60 text-xs sm:text-sm text-white hover:border-white';
+          chip.textContent = `${name} ✕`;
+          chip.setAttribute('aria-label', `${name} 지우기`);
+          chip.addEventListener('click', () => {
+            state.regions = state.regions.filter((x) => x !== name);
+            document.getElementById('region-status').textContent = '';
+            renderRegions();
+            document.getElementById('form-sido').focus();
+          });
+          return chip;
+        }));
+      }
+
+      function setupRegionSelects() {
+        const sido = document.getElementById('form-sido');
+        const sigungu = document.getElementById('form-sigungu');
+        const dong = document.getElementById('form-dong');
+        const addBtn = document.getElementById('region-add');
+        const fill = (el, first, values) => {
+          el.replaceChildren(new Option(first, ''), ...values.map((v) => new Option(v, v)));
+          el.disabled = !values.length;
+        };
+        const data = () => window.HOLA_REGIONS || {};
+        const fillDong = () => {
+          const names = (data()[sido.value] || {})[sigungu.value];
+          fill(dong, '읍·면·동 전체', names ? names.split(' ') : []);
+        };
+        const fillSigungu = () => {
+          // 세종은 시·군·구가 없어 이름이 빈 값
+          fill(sigungu, '시·군·구 전체', Object.keys(data()[sido.value] || {}).filter(Boolean));
+          fillDong();
+          addBtn.disabled = !sido.value;
+        };
+        const reset = () => { sido.value = ''; fillSigungu(); };
+        fill(sido, '시·도 선택', []);
+        fillSigungu();
+        sido.addEventListener('change', () => {
+          document.getElementById('region-status').textContent = '';
+          fillSigungu();
+        });
+        sigungu.addEventListener('change', fillDong);
+
+        const addPicked = () => {
+          if (!sido.value) return true;
+          const picked = [sido.value, sigungu.value, dong.value].filter(Boolean).join(' ');
+          const ok = addRegion(dong.value ? picked : `${picked} 전체`);
+          if (ok) reset();
+          return ok;
+        };
+        addBtn.addEventListener('click', () => {
+          if (addPicked()) sido.focus();
+        });
+
+        const script = document.createElement('script');
+        script.src = 'assets/regions.js';
+        script.onload = () => {
+          fill(sido, '시·도 선택', Object.keys(data()));
+          const merged = [...sido.options].find((o) => o.value === '전남광주');
+          if (merged) merged.textContent = '전남광주 (광주·전남)';
+        };
+        // 자료를 못 불러오면 직접 입력으로 대신
+        script.onerror = () => {
+          document.getElementById('region-selects').classList.add('hidden');
+          addBtn.classList.add('hidden');
+          document.getElementById('form-region-text').classList.remove('hidden');
+        };
+        document.body.appendChild(script);
+        return addPicked;
+      }
+
+      function setupBudgetSelects() {
+        const min = document.getElementById('form-budget-min');
+        const max = document.getElementById('form-budget-max');
+        const steps = [5, 10, 20, 30, 40, 50, 70, 80, 100, 150, 200, 300, 500, 1000];
+        const fill = (el, first, suffix) => {
+          el.replaceChildren(new Option(first, ''), ...steps.map((v) => new Option(`${v.toLocaleString()}억${suffix}`, v)));
+        };
+        fill(min, '최소 금액', '부터');
+        fill(max, '최대 금액', '까지');
+        // 범위가 뒤집히면 방금 고른 쪽을 살리고 다른 쪽을 비움
+        const fix = (other) => () => {
+          if (min.value && max.value && Number(min.value) >= Number(max.value)) other.value = '';
+        };
+        min.addEventListener('change', fix(max));
+        max.addEventListener('change', fix(min));
+      }
+
+      function budgetText() {
+        const label = (id) => {
+          const v = document.getElementById(id).value;
+          return v ? `${Number(v).toLocaleString()}억` : '';
+        };
+        const min = label('form-budget-min');
+        const max = label('form-budget-max');
+        if (min && max) return `${min} ~ ${max}`;
+        if (min) return `${min} 이상`;
+        return max ? `${max} 이하` : '';
       }
 
       function handleChannelOpen(type) {
@@ -1082,7 +1265,7 @@
           btn.addEventListener('click', () => renderArea(btn.getAttribute('data-area')));
         });
         document.getElementById('area-consult-btn').addEventListener('click', () => {
-          document.getElementById('form-area').value = areaData[state.activeArea].areaLabel;
+          if (!addRegion(areaData[state.activeArea].areaLabel)) showToast('희망 권역은 5곳까지 고를 수 있습니다.');
           switchView('home', 'contact');
         });
 
@@ -1123,8 +1306,27 @@
           dot.addEventListener('click', () => renderCase(Number(dot.getAttribute('data-case-idx'))));
         });
 
-        document.querySelectorAll('[data-chip="interest"]').forEach((chip) => {
-          chip.addEventListener('click', () => selectInterestChip(chip.getAttribute('data-value')));
+        document.querySelectorAll('[data-chip]').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const value = chip.getAttribute('data-value');
+            if (chip.getAttribute('data-chip') === 'purpose') {
+              state.purpose = state.purpose === value ? '' : value;
+            } else {
+              state.interests = state.interests.includes(value) ? state.interests.filter((x) => x !== value) : [...state.interests, value];
+            }
+            renderChips();
+          });
+        });
+        setupBudgetSelects();
+        const addPickedRegion = setupRegionSelects();
+        // 폼을 비울 때 버튼·권역 선택도 함께 비움
+        document.getElementById('consult-form').addEventListener('reset', () => {
+          state.purpose = '';
+          state.interests = [];
+          state.regions = [];
+          renderChips();
+          renderRegions();
+          setTimeout(() => document.getElementById('form-sido').dispatchEvent(new Event('change')));
         });
         document.getElementById('form-phone').addEventListener('input', (e) => {
           const d = e.target.value.replace(/\D/g, '').slice(0, 11);
@@ -1161,8 +1363,6 @@
           e.preventDefault();
           const name = document.getElementById('form-name').value.trim();
           const phone = document.getElementById('form-phone').value.trim();
-          const budget = document.getElementById('form-budget').value.trim();
-          const area = document.getElementById('form-area').value.trim();
           const memo = document.getElementById('form-memo').value.trim();
           const agreed = document.getElementById('form-privacy').checked;
           const err = document.getElementById('form-error');
@@ -1177,12 +1377,23 @@
             return;
           }
           err.classList.add('hidden');
+          // 고르기만 하고 '추가'를 누르지 않은 권역도 함께 담음
+          if (!addPickedRegion()) {
+            document.getElementById('form-sido').focus();
+            return;
+          }
+          const budget = budgetText();
+          const area = [...state.regions, document.getElementById('form-region-text').value.trim()].filter(Boolean).join(', ');
+          // 접수 자료의 '관심 분야' 한 칸에 넣을 값
+          state.selectedInterest = [state.purpose, state.interests.join(', ')].filter(Boolean).join(' / ');
+          const labels = fieldLabels();
           const rows = [
-            ['관심 분야', state.selectedInterest],
+            ['상담 목적', state.purpose],
+            [labels.interest, state.interests.join(', ')],
             ['신청자', name],
             ['연락처', phone],
-            ['예산 규모', budget],
-            ['희망 권역', area],
+            [labels.budget, budget],
+            [labels.region, area],
             ['상담 내용', memo]
           ].filter(([, value]) => value);
 
@@ -1214,7 +1425,12 @@
           // 긴 내용은 복사가 먼저이므로 복사 버튼을 위에 강조
           const copyBtn = document.getElementById('submit-copy');
           copyBtn.classList.toggle('-order-1', tooLong);
-          copyBtn.classList.toggle('border-amberSoft', tooLong);
+          const solid = ['bg-amberWarm', 'text-navyDeep', 'font-semibold', 'hover:bg-amberSoft'];
+          const outline = ['border', 'border-white/20', 'text-white', 'hover:border-amberSoft'];
+          [[copyBtn, tooLong], [mailLink, !tooLong]].forEach(([el, main]) => {
+            solid.forEach((c) => el.classList.toggle(c, main));
+            outline.forEach((c) => el.classList.toggle(c, !main));
+          });
           document.getElementById('submit-status').textContent = '';
           document.getElementById('submit-modal').classList.remove('hidden');
           document.getElementById('submit-title').focus();
