@@ -95,6 +95,18 @@
       input, select, textarea { font-size: 16px !important; } /* 아이폰에서 입력칸을 누를 때 화면이 확대되지 않게 */
       body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     }
+    /* 세금 계산기 */
+    #tax-app { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+    .tax-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+    .tax-tab { text-align: left; padding: 11px 16px; border-radius: 10px; border: 1px solid #DDD6C9; background: #fff; color: #161E2B; transition: border-color .15s, background-color .15s; }
+    .tax-tab:hover { border-color: #8A5F0F; }
+    .tax-tab:focus-visible { outline: 2px solid #8A5F0F; outline-offset: 2px; }
+    .tax-tab.is-on { background: #171C36; border-color: #171C36; color: #F8D690; }
+    .tax-tab-sub { color: #5A6475; }
+    .tax-tab.is-on .tax-tab-sub { color: rgba(255, 255, 255, .75); }
+    .tax-disclaimer { margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: #F1EDE5; border: 1px solid #DDD6C9; color: #161E2B; font-size: 14px; line-height: 1.7; }
+    @media (max-width: 1023px) { .tax-tab-sub { display: none; } }
+    @media (min-width: 1024px) { #tax-app { grid-template-columns: 224px minmax(0, 1fr); } .tax-tabs { flex-direction: column; flex-wrap: nowrap; } }
   </style>
 </head>
 <body class="selection:bg-amberWarm/30 selection:text-ink">
@@ -116,6 +128,7 @@
         <button type="button" data-nav="about" class="nav-link hover:text-amberSoft transition-colors whitespace-nowrap">소개</button>
         <button type="button" data-scroll="services" class="hover:text-amberSoft transition-colors whitespace-nowrap">하는 일</button>
         <button type="button" data-scroll="insights" class="hover:text-amberSoft transition-colors whitespace-nowrap">수지분석</button>
+        <button type="button" data-scroll="tax" class="hover:text-amberSoft transition-colors whitespace-nowrap">세금 계산기</button>
         <button type="button" data-scroll="cases" class="hover:text-amberSoft transition-colors whitespace-nowrap">사례</button>
         <button type="button" data-scroll="contact" class="hover:text-amberSoft transition-colors whitespace-nowrap">상담문의</button>
       </nav>
@@ -150,6 +163,7 @@
       <button type="button" data-scroll="services" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm text-white/80 hover:bg-white/5">하는 일</button>
       <button type="button" data-scroll="insights" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm text-white/80 hover:bg-white/5">권역 · 수지분석</button>
       <button type="button" data-scroll="cases" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm text-white/80 hover:bg-white/5">사례</button>
+      <button type="button" data-scroll="tax" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm text-white/80 hover:bg-white/5">세금 계산기</button>
       <button type="button" data-scroll="contact" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm text-white/80 hover:bg-white/5">상담문의</button>
     </div>
   </header>
@@ -524,11 +538,24 @@
                 </div>
               </div>
             </div>
-            <p class="text-[11px] text-white/45 mt-5 leading-relaxed">
-              * 개략 참고용 계산입니다. 실제 필지별 신축 면적·공사비·세무 검토는 개별 상담 시 리포트로 안내해 드립니다.
+            <p class="text-[13px] text-white/75 mt-5 leading-relaxed">
+              계산 결과는 참고용 예상 금액입니다. 실제 신축 면적, 공사비, 세금은 달라질 수 있으니, 자세한 상담은 법무사와 세무사를 통해 확인하세요.
             </p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 5-1. 세금 계산기: 세율 assets/tax/tax-rules.js, 계산식 tax-engine.js, 화면 tax-ui.js -->
+    <section id="tax" class="bg-paper py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="mb-10">
+          <p class="text-xs text-amberWarm font-semibold tracking-[0.12em] mb-2">세금 계산기 · <span data-tax-asof>2027년 1월 기준</span></p>
+          <h2 class="font-editorial text-2xl sm:text-[32px] font-semibold text-ink leading-[1.4]">사고, 갖고, 물려줄 때의 세금</h2>
+          <p class="text-sm sm:text-[15px] text-inkMuted mt-3 leading-relaxed">궁금한 세금을 고르고 금액을 바꿔 보세요. 처음 적혀 있는 숫자는 예시입니다.</p>
+        </div>
+        <div id="tax-app"></div>
+        <noscript><p class="text-sm text-ink">세금 계산기를 쓰려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
       </div>
     </section>
 
@@ -1575,5 +1602,8 @@
       if (window.lucide) window.lucide.createIcons();
     })();
   </script>
+  <script src="assets/tax/tax-rules.js"></script>
+  <script src="assets/tax/tax-engine.js"></script>
+  <script src="assets/tax/tax-ui.js"></script>
 </body>
 </html>
