@@ -650,7 +650,30 @@
                 </div>
                 <div>
                   <label for="form-phone" class="block text-xs text-white/75 mb-1.5">연락처 <span class="text-amberSoft">*</span></label>
-                  <input id="form-phone" type="tel" required placeholder="010-0000-0000" maxlength="13" class="w-full px-3.5 py-2.5 rounded-lg bg-navyDeep border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-amberSoft" />
+                  <div class="flex gap-2">
+                    <select id="form-phone-prefix" aria-label="연락처 앞번호" class="w-28 shrink-0 px-3 py-2.5 rounded-lg bg-navyDeep border border-white/15 text-sm text-white focus:outline-none focus:border-amberSoft">
+                      <option value="010">010</option>
+                      <option value="02">02 서울</option>
+                      <option value="031">031 경기</option>
+                      <option value="032">032 인천</option>
+                      <option value="033">033 강원</option>
+                      <option value="041">041 충남</option>
+                      <option value="042">042 대전</option>
+                      <option value="043">043 충북</option>
+                      <option value="044">044 세종</option>
+                      <option value="051">051 부산</option>
+                      <option value="052">052 울산</option>
+                      <option value="053">053 대구</option>
+                      <option value="054">054 경북</option>
+                      <option value="055">055 경남</option>
+                      <option value="061">061 전남</option>
+                      <option value="062">062 광주</option>
+                      <option value="063">063 전북</option>
+                      <option value="064">064 제주</option>
+                      <option value="070">070 인터넷</option>
+                    </select>
+                    <input id="form-phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="0000-0000" class="w-full min-w-0 px-3.5 py-2.5 rounded-lg bg-navyDeep border border-white/15 text-sm text-white placeholder-white/35 focus:outline-none focus:border-amberSoft" />
+                  </div>
                 </div>
               </div>
 
@@ -1337,12 +1360,42 @@
           renderRegions();
           setTimeout(() => document.getElementById('form-sido').dispatchEvent(new Event('change')));
         });
-        document.getElementById('form-phone').addEventListener('input', (e) => {
-          const d = e.target.value.replace(/\D/g, '').slice(0, 11);
-          if (d.length <= 3) e.target.value = d;
-          else if (d.length <= 7) e.target.value = `${d.slice(0, 3)}-${d.slice(3)}`;
-          else e.target.value = `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+        const phoneInput = document.getElementById('form-phone');
+        const phonePrefix = document.getElementById('form-phone-prefix');
+        const isEightDigit = () => ['010', '070'].includes(phonePrefix.value);
+        const formatPhone = () => {
+          const caret = phoneInput.selectionStart;
+          const atEnd = caret === phoneInput.value.length;
+          const digitsBefore = phoneInput.value.slice(0, caret).replace(/\D/g, '').length;
+          // +82 10-… 같은 국제 표기는 0으로 시작하게 바꿈
+          let d = phoneInput.value.replace(/\D/g, '').replace(/^(00)?820?(?=\d{8,})/, '0');
+          // 전체 번호를 붙여 넣거나 자동 완성하면 앞번호를 골라 줌 (앞번호 뒤 번호는 0으로 시작하지 않음)
+          const prefix = [...phonePrefix.options].map((o) => o.value).find((v) => d.startsWith(v));
+          if (prefix) {
+            phonePrefix.value = prefix;
+            d = d.slice(prefix.length);
+          }
+          d = d.slice(0, 8);
+          // 010·070은 4-4, 지역번호는 7자리면 3-4, 8자리면 4-4
+          const cut = isEightDigit() || d.length === 8 ? 4 : 3;
+          const text = d.length > cut ? `${d.slice(0, cut)}-${d.slice(cut)}` : d;
+          phoneInput.value = text;
+          // 중간을 고칠 때 커서가 끝으로 튀지 않게 함
+          if (!atEnd && !prefix && document.activeElement === phoneInput) {
+            const pos = digitsBefore > cut ? digitsBefore + 1 : digitsBefore;
+            phoneInput.setSelectionRange(pos, pos);
+          }
+        };
+        phoneInput.addEventListener('input', formatPhone);
+        phoneInput.addEventListener('change', formatPhone);
+        phoneInput.addEventListener('keydown', (e) => {
+          const at = phoneInput.selectionStart;
+          // 하이픈 바로 뒤에서 지우면 앞 숫자가 지워지게 함
+          if (e.key === 'Backspace' && at === phoneInput.selectionEnd && phoneInput.value[at - 1] === '-') {
+            phoneInput.setSelectionRange(at - 1, at - 1);
+          }
         });
+        phonePrefix.addEventListener('change', formatPhone);
         document.getElementById('toggle-privacy-detail').addEventListener('click', () => {
           document.getElementById('privacy-detail').classList.toggle('hidden');
         });
@@ -1351,13 +1404,21 @@
         document.getElementById('consult-form').addEventListener('submit', (e) => {
           e.preventDefault();
           const name = document.getElementById('form-name').value.trim();
-          const phone = document.getElementById('form-phone').value.trim();
+          const phoneRest = phoneInput.value.trim();
+          const phone = phoneRest && `${phonePrefix.value}-${phoneRest}`;
           const memo = document.getElementById('form-memo').value.trim();
           const agreed = document.getElementById('form-privacy').checked;
           const err = document.getElementById('form-error');
           if (!name || !phone) {
             err.textContent = '성함(법인명)과 연락처를 입력해 주세요.';
             err.classList.remove('hidden');
+            return;
+          }
+          const phoneDigits = phoneRest.replace(/\D/g, '').length;
+          if (phoneRest.startsWith('0') || (phoneDigits !== 8 && (isEightDigit() || phoneDigits !== 7))) {
+            err.textContent = `연락처를 확인해 주세요. ${phonePrefix.value} 뒤에 ${isEightDigit() ? '8자리' : '7~8자리'}를 입력해 주세요.`;
+            err.classList.remove('hidden');
+            phoneInput.focus();
             return;
           }
           if (!agreed) {
