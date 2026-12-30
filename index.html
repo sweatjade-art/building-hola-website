@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>빌딩올라 | 강남 상업용 빌딩 매매 · 부지개발</title>
+  <link rel="icon" href="logo.png">
+  <meta property="og:image" content="https://sweatjade-art.github.io/building-hola-website/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,11 +17,13 @@
       theme: {
         extend: {
           colors: {
-            navyDeep: '#0D1726',
-            navySoft: '#142238',
-            navyLine: '#233554',
-            amberWarm: '#C98A32',
-            amberSoft: '#E3AD5B',
+            emerald: { 300: '#A3E3C8', 400: '#A3E3C8', 500: '#A3E3C8' },
+            goldInk: '#8A5F0F',
+            navyDeep: '#171C36',
+            navySoft: '#212849',
+            navyLine: '#343D66',
+            amberWarm: '#F2C265',
+            amberSoft: '#F8D690',
             paper: '#FAF8F4',
             paperMuted: '#F1EDE5',
             ink: '#161E2B',
@@ -50,14 +54,14 @@
       letter-spacing: -0.025em;
     }
     .glass-nav {
-      background: rgba(13, 23, 38, 0.9);
+      background: rgba(23, 28, 54, 0.9);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
     .chip-active {
-      background-color: #C98A32 !important;
-      color: #0D1726 !important;
-      border-color: #C98A32 !important;
+      background-color: #F2C265 !important;
+      color: #171C36 !important;
+      border-color: #F2C265 !important;
       font-weight: 600;
     }
     .fade-in {
@@ -67,6 +71,7 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    .bg-paper .text-amberWarm, .bg-paperMuted .text-amberWarm, .bg-white .text-amberWarm { color: #8A5F0F !important; }
   </style>
 </head>
 <body class="selection:bg-amberWarm/30 selection:text-ink">
@@ -75,9 +80,7 @@
   <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
       <button type="button" id="brand-home-btn" class="flex items-center gap-3 text-left shrink-0 group">
-        <span class="w-8 h-8 rounded-md border border-amberSoft/60 flex items-center justify-center text-amberSoft font-serif font-semibold text-sm group-hover:bg-amberWarm group-hover:text-navyDeep transition-colors">
-          올
-        </span>
+        <img src="logo.png" alt="빌딩올라 로고" class="w-10 h-10 rounded-full">
         <span class="flex flex-col">
           <span class="text-[15px] font-semibold text-white tracking-tight leading-none" data-bind="brandName">빌딩올라</span>
           <span class="text-[10px] text-amberSoft/85 tracking-[0.14em] mt-1 leading-none">BUILDING HOLA</span>
@@ -474,7 +477,7 @@
                   <span id="res-equity" class="text-lg font-semibold text-amberSoft whitespace-nowrap">22.75억 원</span>
                 </div>
                 <div class="flex items-baseline justify-between gap-4 p-4 rounded-xl bg-navyDeep/75 border border-white/10">
-                  <span class="text-xs text-white/65">총사업비 기준 수익률</span>
+                  <span class="text-xs text-white/65">수익률 (총사업비−보증금 기준)</span>
                   <span id="res-cap" class="text-lg font-semibold text-white whitespace-nowrap">4.82%</span>
                 </div>
                 <div class="flex items-baseline justify-between gap-4 p-4 rounded-xl bg-amberWarm/15 border border-amberWarm/50">
@@ -654,13 +657,13 @@
               <div class="rounded-lg bg-navyDeep/70 border border-white/10 p-3.5">
                 <div class="flex items-center justify-between gap-2">
                   <label class="flex items-center gap-2 cursor-pointer text-xs text-white/85">
-                    <input id="form-privacy" type="checkbox" class="w-4 h-4 accent-[#C98A32] rounded" />
+                    <input id="form-privacy" type="checkbox" class="w-4 h-4 accent-[#F2C265] rounded" />
                     <span>개인정보 수집 및 이용에 동의합니다. <span class="text-amberSoft">(필수)</span></span>
                   </label>
                   <button type="button" id="toggle-privacy-detail" class="text-xs text-white/50 hover:text-amberSoft underline shrink-0">내용 보기</button>
                 </div>
                 <div id="privacy-detail" class="hidden mt-2.5 pt-2.5 border-t border-white/10 text-[11px] text-white/55 leading-relaxed">
-                  수집 항목: 성함(법인명), 연락처, 상담 내용 / 목적: 중개·개발 상담 회신 / 보유 기간: 상담 완료 시까지
+                  수집 항목: 성함(법인명), 연락처, 예산, 희망 권역, 상담 내용, 유입 경로 / 목적: 상담 회신 및 상담 통계 분석 / 보유 기간: 접수일로부터 1년 / 보관: Google 스프레드시트(Google LLC, 국외 서버). 동의를 거부할 수 있으며, 거부하면 온라인 상담 신청은 이용할 수 없습니다(전화 문의 가능).
                 </div>
               </div>
 
@@ -754,8 +757,7 @@
     <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row justify-between gap-8">
       <div class="space-y-1.5 leading-relaxed">
         <div class="text-sm font-semibold text-white mb-2"><span data-bind="brandName">빌딩올라</span> <span class="text-amberSoft/80 font-normal ml-1">BUILDING HOLA</span></div>
-        <p>소속 중개법인/사무소: <span data-bind="officeName">[소속 중개법인명 입력]</span> · 담당: 주민석 공인중개사</p>
-        <p>등록번호: <span data-bind="regNo">[등록번호 입력]</span> · 소재지: <span data-bind="address">서울특별시 강남구 (상세 주소 입력)</span></p>
+        <p>주민석 공인중개사 · 강남 상업용 빌딩 / 부지개발</p>
         <p>
           이메일: <a href="mailto:buildinghola@naver.com" data-link="email" class="text-amberSoft hover:underline" data-bind="email">buildinghola@naver.com</a>
           · 연락처: <span data-bind="phone">010-5862-5677</span>
@@ -824,9 +826,9 @@
   <!-- Submission Modal -->
   <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-navySoft border border-amberWarm/50 rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <h3 class="text-base font-semibold text-white mb-2">상담 신청이 접수되었습니다</h3>
+      <h3 class="text-base font-semibold text-white mb-2">접수 중입니다…</h3>
       <p class="text-xs text-white/65 mb-4 leading-relaxed">
-        실제 배포 시 이 내용이 설정하신 이메일(<span data-bind="email">buildinghola@naver.com</span>)이나 알림톡으로 전달됩니다.
+        잠시만 기다려 주세요.
       </p>
       <div id="submit-summary" class="p-4 rounded-xl bg-navyDeep border border-white/10 text-xs text-white/85 space-y-1.5 mb-5"></div>
       <button type="button" id="close-submit-modal" class="w-full py-2.5 rounded-lg bg-amberWarm text-navyDeep text-sm font-semibold hover:bg-amberSoft">확인</button>
@@ -1216,5 +1218,46 @@
       if (window.lucide) window.lucide.createIcons();
     })();
   </script>
+<style>
+#cases,[data-scroll="cases"]{display:none!important}
+#m-bar{display:none}
+@media (max-width:767px){
+ #m-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#171C36;border-top:1px solid #343D66}
+ #m-bar a{flex:1;text-align:center;padding:13px 0;border-radius:10px;font-weight:700;font-size:15px}
+ body{padding-bottom:76px}
+}
+</style>
+<nav id="m-bar" aria-label="빠른 상담"><a href="tel:010-5862-5677" style="border:1px solid #F8D690;color:#F8D690">전화하기</a><a href="#contact" style="background:#F2C265;color:#171C36">상담 신청</a></nav>
+<script>
+/* 구글 시트 배포 주소(…/exec)를 아래 따옴표 안에 넣으면 자동 접수됩니다. 비어 있으면 메일 방식. */
+const SHEET_URL='';
+document.querySelectorAll('button').forEach(b=>{if(/정보 (바로 )?수정/.test(b.textContent))b.style.display='none'});
+const q=new URLSearchParams(location.search);
+let ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+const SOURCE=q.get('utm_source')||ref||'직접 방문';
+document.getElementById('consult-form').addEventListener('submit',e=>{
+ const v=id=>document.getElementById(id)?.value.trim()||'';
+ const d={name:v('form-name'),phone:v('form-phone'),budget:v('form-budget'),area:v('form-area'),memo:v('form-memo'),source:SOURCE};
+ const m=document.getElementById('submit-modal');
+ setTimeout(async()=>{
+  if(m.classList.contains('hidden'))return;
+  d.interest=(document.querySelector('#submit-summary div')?.textContent||'').replace('관심 분야:','').trim();
+  const h=m.querySelector('h3'),t=m.querySelector('p');
+  if(!SHEET_URL){
+   h.textContent='메일을 보내면 접수됩니다';t.textContent='메일 앱에서 보내기를 눌러야 접수됩니다. 열리지 않으면 010-5862-5677로 전화 주세요.';
+   location.href='mailto:buildinghola@naver.com?subject='+encodeURIComponent('[홈페이지 상담] '+d.name)+'&body='+encodeURIComponent(['관심: '+d.interest,'성함: '+d.name,'연락처: '+d.phone,'예산: '+d.budget,'희망 권역: '+d.area,'내용: '+d.memo].join('\n'));
+   return;
+  }
+  h.textContent='접수 중입니다…';t.textContent='잠시만 기다려 주세요.';
+  try{
+   const r=await(await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams(d),signal:AbortSignal.timeout(20000)})).json();
+   if(!r.ok)throw 0;
+   h.textContent='상담 신청이 접수되었습니다';t.textContent='확인 후 연락드리겠습니다.';
+  }catch(err){
+   h.textContent='접수를 확인하지 못했습니다';t.textContent='번거로우시겠지만 010-5862-5677로 전화 주세요.';
+  }
+ },0);
+},true);
+</script>
 </body>
 </html>
